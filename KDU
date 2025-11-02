@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>İzmit Vapur</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIsSwem1pdCBWYXB1ciIsCiAgInNob3J0X25hbWUiOiAiVmFwdXIiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZjlmYyIsCiAgInRoZW1lX2NvbG9yIjogIiMwMDY5OTQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnJTNFJTNDY2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPSc0MCcgZmlsbD0nIzAwNjk5NCcvPiUzQ3BhdGggZD0nTTMwIDQ1bDIwIDE1IDIwLTE1JyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nNicgZmlsbD0nbm9uZScvPiUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23006994'/%3E%3Cpath d='M30 45l20 15 20-15' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;background:#f5f9fc;color:#212121;padding:12px;line-height:1.6;position:relative;min-height:100vh}
+h1{font-size:1.4rem;text-align:center;color:#006994;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+h1 .material-icons{font-size:1.8rem}
+.info{font-size:.82rem;text-align:center;margin-bottom:16px;color:#555}
+.info a{color:#006994;text-decoration:none}
+.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:14px}
+select,button{width:100%;padding:14px 12px;margin:8px 0;font-size:1rem;border:1.5px solid #ddd;border-radius:8px;background:#fff}
+select{background:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") right 12px center/16px no-repeat;padding-right:36px}
+button{background:#006994;color:#fff;font-weight:600;border:none;cursor:pointer;transition:.2s}
+button:active{background:#004d6f}
+.t{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+table{min-width:420px;width:100%;border-collapse:collapse;font-size:.85rem;white-space:nowrap}
+thead{background:#006994;color:#fff}
+th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:left}
+th{font-weight:500;font-size:.88rem}
+tbody tr:nth-child(even){background:#e6f2f9}
+tbody tr:hover{background:#fffacd}
+.h{display:none}
+#update{display:none;position:fixed;bottom:16px;left:16px;right:16px;background:#ff6f00;color:#fff;padding:14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);text-align:center;font-weight:600;z-index:1000}
+#update button{background:#fff;color:#ff6f00;padding:8px 16px;border-radius:8px;font-size:.9rem;margin-top:8px}
+@media(max-width:480px){body{padding:10px}h1{font-size:1.3rem}.card{padding:12px}table{font-size:.82rem}}
+</style>
+</head>
+<body>
+<h1><span class="material-icons">directions_boat</span> İzmit Vapur</h1>
+<p class="info">2024-2025 kış • <a href="https://sehirhatlari.kocaeli/" target="_blank">Güncel</a></p>
+
+<div class="card">
+<select id="r"><option value="">Rota Seç</option>
+<option value="Gölcük">İzmit → Gölcük</option>
+<option value="Değirmendere">İzmit → Değirmendere</option>
+<option value="Karamürsel">İzmit → Karamürsel</option>
+<option value="Derince">İzmit → Derince</option>
+<option value="Tütün çiftlik">İzmit → Tütünçiftlik</option></select>
+
+<select id="g"><option value="haftaici">Hafta İçi</option><option value="haftasonu">Hafta Sonu</option></select>
+
+<button onclick="s()">Seferleri Göster</button>
+</div>
+
+<div id="c" class="h"><div class="card t"><table><thead><tr><th>Kalkış</th><th>Varış</th><th>Süre</th><th>Not</th></tr></thead><tbody id="b"></tbody></table></div></div>
+
+<div id="update">
+  Yeni sürüm mevcut!<br>
+  <button onclick="updateApp()">Şimdi Güncelle</button>
+</div>
+
+<script>
+const d = {
+  Gölcük: {haftaici: [{k:"08:15",v:"08:45",s:30,n:"İlk"},{k:"09:00",v:"09:30",s:30},{k:"10:15",v:"10:45",s:30},{k:"12:00",v:"12:30",s:30},{k:"13:00",v:"13:30",s:30},{k:"14:15",v:"14:45",s:30},{k:"15:00",v:"15:30",s:30},{k:"16:00",v:"16:30",s:30},{k:"16:45",v:"17:15",s:30},{k:"17:50",v:"18:20",s:30},{k:"18:30",v:"19:00",s:30},{k:"19:00",v:"19:30",s:30},{k:"19:30",v:"20:00",s:30}], haftasonu: [{k:"10:15",v:"10:45",s:30},{k:"13:00",v:"13:30",s:30},{k:"14:15",v:"14:45",s:30},{k:"15:15",v:"15:45",s:30},{k:"16:45",v:"17:15",s:30},{k:"17:50",v:"18:20",s:30},{k:"18:30",v:"19:00",s:30},{k:"19:30",v:"20:00",s:30}]},
+  Değirmendere: {haftaici: [{k:"08:15",v:"09:00",s:45,n:"İlk"},{k:"09:00",v:"09:50",s:50},{k:"10:15",v:"11:15",s:60},{k:"12:00",v:"12:50",s:50},{k:"14:15",v:"15:05",s:50},{k:"15:00",v:"15:50",s:50},{k:"16:00",v:"16:50",s:50},{k:"16:45",v:"18:00",s:75},{k:"17:50",v:"18:40",s:50},{k:"18:30",v:"19:20",s:50},{k:"19:00",v:"19:50",s:50},{k:"19:30",v:"20:40",s:70}], haftasonu: [{k:"10:15",v:"11:05",s:50},{k:"14:15",v:"15:05",s:50},{k:"15:15",v:"16:05",s:50},{k:"16:45",v:"18:00",s:75},{k:"17:50",v:"18:40",s:50},{k:"18:30",v:"19:20",s:50},{k:"19:30",v:"20:45",s:75}]},
+  Karamürsel: {haftaici: [{k:"10:15",v:"12:00",s:105,n:"İlk"},{k:"14:15",v:"15:50",s:95},{k:"17:50",v:"19:20",s:90}], haftasonu: [{k:"10:15",v:"12:00",s:105},{k:"14:15",v:"15:50",s:95},{k:"17:50",v:"19:20",s:90}]},
+  Derince: {haftaici: [{k:"16:45",v:"17:30",s:45,n:"İlk"},{k:"19:30",v:"20:15",s:45}], haftasonu: [{k:"16:45",v:"17:30",s:45},{k:"19:30",v:"20:15",s:45}]},
+  "Tütün çiftlik": {haftaici: [{k:"16:45",v:"17:45",s:60,n:"İlk"},{k:"19:30",v:"20:30",s:60}], haftasonu: [{k:"16:45",v:"17:45",s:60},{k:"19:30",v:"20:30",s:60}]}
+};
+
+function s() {
+  const r = document.getElementById('r').value;
+  const g = document.getElementById('g').value;
+  const b = document.getElementById('b');
+  const c = document.getElementById('c');
+  if (!r) return alert('Rota seç!');
+  b.innerHTML = '';
+  const l = d[r]?.[g] || [];
+  if (!l.length) {
+    const tr = b.insertRow();
+    const td = tr.insertCell();
+    td.colSpan = 4; td.textContent = 'Sefer yok';
+    td.style.textAlign = 'center'; td.style.padding = '16px'; td.style.color = '#666';
+  } else {
+    l.forEach(e => {
+      const tr = b.insertRow();
+      tr.insertCell(0).textContent = e.k;
+      tr.insertCell(1).textContent = e.v;
+      tr.insertCell(2).textContent = e.s ? e.s + ' dk' : '';
+      tr.insertCell(3).textContent = e.n;
+    });
+  }
+  c.classList.remove('h');
+  setTimeout(() => c.scrollIntoView({behavior: 'smooth'}), 50);
+}
+
+// === PWA + Service Worker + Güncelleme (Tek Dosya) ===
+let newWorker;
+const updateDiv = document.getElementById('update');
+function updateApp() { updateDiv.style.display = 'none'; newWorker.postMessage({action: 'skipWaiting'}); }
+
+if ('serviceWorker' in navigator) {
+  const swCode = `const CACHE='izmit-vapur-v1';const FILES=['index.html','data:application/json;base64,ewogICJuYW1lIjogIsSwem1pdCBWYXB1ciIsCiAgInNob3J0X25hbWUiOiAiVmFwdXIiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZjlmYyIsCiAgInRoZW1lX2NvbG9yIjogIiMwMDY5OTQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnJTNFJTNDY2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPSc0MCcgZmlsbD0nIzAwNjk5NCcvPiUzQ3BhdGggZD0nTTMwIDQ1bDIwIDE1IDIwLTE1JyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nNicgZmlsbD0nbm9uZScvPiUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x))))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));self.addEventListener('message',e=>e.data.action==='skipWaiting'&&self.skipWaiting());`;
+  const blob = new Blob([swCode], {type: 'application/javascript'});
+  const swURL = URL.createObjectURL(blob);
+  
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(swURL).then(reg => {
+      reg.addEventListener('updatefound', () => {
+        newWorker = reg.installing;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            updateDiv.style.display = 'block';
+          }
+        });
+      });
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+  });
+}
+</script>
+</body>
+</html>
